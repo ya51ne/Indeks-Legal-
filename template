@@ -1,0 +1,3647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - INDEKS.Legal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2c3e50;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #2d5016, #4a7c59);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2em;
+            color: white;
+        }
+
+        h1 {
+            color: #2d5016;
+            font-size: 2em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            color: #2d5016;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 50px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #4a7c59;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(74, 124, 89, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #2d5016, #4a7c59);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(45, 80, 22, 0.3);
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6cb;
+            font-weight: 500;
+        }
+
+        .security-notice {
+            background: #d1ecf1;
+            color: #0c5460;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 1px solid #bee5eb;
+            font-size: 0.9em;
+            text-align: left;
+        }
+
+        .security-notice strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">🔐</div>
+        <h1>Admin Login</h1>
+        <p class="subtitle">INDEKS.Legal Administration</p>
+
+        {% if error %}
+        <div class="error-message">
+            ⚠️ {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="/admin/login">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required autocomplete="current-password">
+            </div>
+
+            <button type="submit" class="login-btn">Sign In</button>
+        </form>
+
+        <div class="security-notice">
+            <strong>🛡️ Security Notice</strong>
+            This is a secure admin area. All login attempts are logged and monitored. Access is restricted to authorized personnel only.
+        </div>
+    </div>
+
+    <script>
+        // Focus on username field when page loads
+        document.getElementById('username').focus();
+
+        // Handle Enter key on password field
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                document.querySelector('form').submit();
+            }
+        });
+    </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INDEKS.Legal - Admin Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c59 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #d4af37;
+            font-size: 1.1em;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .welcome-text {
+            color: #d4af37;
+            font-weight: 500;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 16px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2d5016;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .leads-section {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c59 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-header h2 {
+            font-size: 1.5em;
+        }
+
+        .refresh-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .refresh-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .filters {
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .leads-table-container {
+            overflow-x: auto;
+        }
+
+        .leads-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .leads-table th,
+        .leads-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .leads-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #2d5016;
+            position: sticky;
+            top: 0;
+        }
+
+        .leads-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-new {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .status-contacted {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+
+        .status-qualified {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+
+        .status-sold {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .status-rejected {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .value-badge {
+            padding: 4px 8px;
+            border-radius: 10px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        .value-low {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+
+        .value-medium {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+
+        .value-high {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .value-very-high {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .value-unknown {
+            background: #f5f5f5;
+            color: #666;
+        }
+
+        .confidence-score {
+            font-size: 0.8em;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: inline-block;
+            min-width: 35px;
+            text-align: center;
+        }
+
+        .confidence-high {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+
+        .confidence-medium {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+
+        .confidence-low {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .case-type-badge {
+            padding: 4px 8px;
+            border-radius: 10px;
+            font-size: 0.8em;
+            font-weight: 600;
+            text-transform: capitalize;
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8em;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #2d5016;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #4a7c59;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            border: 1px solid #dc3545;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+            border-color: #bd2130;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 6px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            background: #c82333;
+            transform: scale(1.1);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e5e7eb;
+            border-top: 4px solid #2d5016;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .modal-header h3 {
+            color: #2d5016;
+            font-size: 1.5em;
+        }
+
+        .close {
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #2d5016;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #2d5016;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            color: #666;
+        }
+
+        .conversation-log {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .conversation-message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .conversation-message.user {
+            background: #e3f2fd;
+            margin-left: 20px;
+        }
+
+        .conversation-message.assistant {
+            background: white;
+            margin-right: 20px;
+            border: 1px solid #e9ecef;
+        }
+
+        .message-role {
+            font-weight: 600;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .message-content {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <div class="header-text">
+                    <h1>INDEKS.Legal Admin Dashboard</h1>
+                    <p>Manage legal leads and track conversions</p>
+                </div>
+                <div class="user-info">
+                    {% if user %}
+                    <span class="welcome-text">Welcome, {{ user.username }}</span>
+                    <form method="POST" action="/admin/logout" style="display: inline;">
+                        <button type="submit" class="logout-btn">🚪 Logout</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalLeads">-</div>
+                <div class="stat-label">Total Leads</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="newLeads">-</div>
+                <div class="stat-label">New Leads</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="qualifiedLeads">-</div>
+                <div class="stat-label">Qualified Leads</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="soldLeads">-</div>
+                <div class="stat-label">Sold Leads</div>
+            </div>
+        </div>
+
+        <div class="leads-section">
+            <div class="section-header">
+                <h2>Legal Leads</h2>
+                <button class="refresh-btn" onclick="loadLeads()">Refresh</button>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Status:</label>
+                    <select id="statusFilter" onchange="filterLeads()">
+                        <option value="">All Statuses</option>
+                        <option value="new">New</option>
+                        <option value="contacted">Contacted</option>
+                        <option value="qualified">Qualified</option>
+                        <option value="sold">Sold</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+
+                    <label>Case Type:</label>
+                    <select id="caseTypeFilter" onchange="filterLeads()">
+                        <option value="">All Case Types</option>
+                    </select>
+
+                    <label>Commercial Value:</label>
+                    <select id="valueFilter" onchange="filterLeads()">
+                        <option value="">All Values</option>
+                        <option value="Low">Low (£0-£5k)</option>
+                        <option value="Medium">Medium (£5k-£25k)</option>
+                        <option value="High">High (£25k-£100k)</option>
+                        <option value="Very High">Very High (£100k+)</option>
+                        <option value="Unknown">Unknown</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="leads-table-container">
+                <div class="loading" id="loadingIndicator">
+                    <div class="loading-spinner"></div>
+                    <p>Loading leads...</p>
+                </div>
+
+                <table class="leads-table" id="leadsTable" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Contact Name</th>
+                            <th>Case Type</th>
+                            <th>Commercial Value</th>
+                            <th>Confidence</th>
+                            <th>Status</th>
+                            <th>Location</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leadsTableBody">
+                        <!-- Leads will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lead Detail Modal -->
+    <div id="leadModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Lead Details</h3>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div id="leadDetails">
+                <!-- Lead details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let allLeads = [];
+        let filteredLeads = [];
+
+        // Load leads on page load
+        window.addEventListener('load', function() {
+            loadLeads();
+        });
+
+        async function loadLeads() {
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            const leadsTable = document.getElementById('leadsTable');
+            
+            loadingIndicator.style.display = 'block';
+            leadsTable.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/admin/leads');
+                const data = await response.json();
+
+                if (data.success) {
+                    allLeads = data.leads;
+                    filteredLeads = [...allLeads];
+                    updateStats();
+                    updateCaseTypeFilter();
+                    renderLeadsTable();
+                } else {
+                    alert('Error loading leads: ' + data.error);
+                }
+            } catch (error) {
+                alert('Connection error loading leads');
+                console.error('Error:', error);
+            }
+
+            loadingIndicator.style.display = 'none';
+            leadsTable.style.display = 'table';
+        }
+
+        function updateStats() {
+            const totalLeads = allLeads.length;
+            const newLeads = allLeads.filter(lead => lead.status === 'new').length;
+            const qualifiedLeads = allLeads.filter(lead => lead.status === 'qualified').length;
+            const soldLeads = allLeads.filter(lead => lead.status === 'sold').length;
+
+            document.getElementById('totalLeads').textContent = totalLeads;
+            document.getElementById('newLeads').textContent = newLeads;
+            document.getElementById('qualifiedLeads').textContent = qualifiedLeads;
+            document.getElementById('soldLeads').textContent = soldLeads;
+        }
+
+        function updateCaseTypeFilter() {
+            const caseTypes = [...new Set(allLeads.map(lead => lead.case_type))].sort();
+            const caseTypeFilter = document.getElementById('caseTypeFilter');
+            
+            // Clear existing options except "All Case Types"
+            caseTypeFilter.innerHTML = '<option value="">All Case Types</option>';
+            
+            caseTypes.forEach(caseType => {
+                if (caseType && caseType !== 'Not provided') {
+                    const option = document.createElement('option');
+                    option.value = caseType;
+                    option.textContent = caseType;
+                    caseTypeFilter.appendChild(option);
+                }
+            });
+        }
+
+        function filterLeads() {
+            const statusFilter = document.getElementById('statusFilter').value;
+            const caseTypeFilter = document.getElementById('caseTypeFilter').value;
+            const valueFilter = document.getElementById('valueFilter').value;
+
+            filteredLeads = allLeads.filter(lead => {
+                return (
+                    (!statusFilter || lead.status === statusFilter) &&
+                    (!caseTypeFilter || lead.case_type === caseTypeFilter) &&
+                    (!valueFilter || lead.estimated_commercial_value.includes(valueFilter))
+                );
+            });
+
+            renderLeadsTable();
+        }
+
+        function renderLeadsTable() {
+            const tbody = document.getElementById('leadsTableBody');
+            tbody.innerHTML = '';
+
+            filteredLeads.forEach(lead => {
+                const row = document.createElement('tr');
+                
+                const createdDate = new Date(lead.created_at).toLocaleDateString('en-GB', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric'
+                });
+
+                const avgConfidence = calculateAverageConfidence(lead);
+                const formattedValue = formatCommercialValue(lead.estimated_commercial_value);
+                
+                row.innerHTML = `
+                    <td>${createdDate}</td>
+                    <td><strong>${lead.contact_name || 'Not provided'}</strong><br><small>${lead.contact_email || 'Not provided'}</small></td>
+                    <td><span class="case-type-badge">${formatCaseType(lead.case_type)}</span></td>
+                    <td><span class="value-badge value-${getValueClass(formattedValue)}">${formattedValue}</span></td>
+                    <td><span class="confidence-score confidence-${getConfidenceClass(avgConfidence)}">${Math.round(avgConfidence * 100)}%</span></td>
+                    <td><span class="status-badge status-${lead.status}">${lead.status}</span></td>
+                    <td>${lead.post_code || 'Not provided'}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" onclick="viewLead('${lead.id}')">View</button>
+                            <select onchange="updateStatus('${lead.id}', this.value)" class="btn">
+                                <option value="${lead.status}">${lead.status}</option>
+                                ${getStatusOptions(lead.status)}
+                            </select>
+                            <button class="delete-btn" onclick="deleteLead('${lead.id}', '${lead.contact_name || 'Unknown'}', '${lead.case_type}')" title="Delete Lead">
+                                🗑️
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        function calculateAverageConfidence(lead) {
+            const scores = [
+                lead.confidence_case_type || 0,
+                lead.confidence_summary || 0,
+                lead.confidence_contacts || 0,
+                lead.confidence_post_code || 0,
+                lead.confidence_value || 0,
+                lead.confidence_credibility || 0
+            ];
+            return scores.reduce((a, b) => a + b, 0) / scores.length;
+        }
+
+        function getConfidenceClass(confidence) {
+            if (confidence >= 0.8) return 'high';
+            if (confidence >= 0.6) return 'medium';
+            return 'low';
+        }
+
+        function formatCaseType(caseType) {
+            if (!caseType) return 'Other';
+            return caseType.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        }
+
+        function formatCommercialValue(value) {
+            if (value === null || value === undefined) return 'Unknown';
+            if (typeof value === 'number') {
+                if (value >= 100000) return `£${Math.round(value / 1000)}k (Very High)`;
+                if (value >= 25000) return `£${Math.round(value / 1000)}k (High)`;
+                if (value >= 5000) return `£${Math.round(value / 1000)}k (Medium)`;
+                if (value > 0) return `£${Math.round(value / 1000)}k (Low)`;
+            }
+            return value.toString();
+        }
+
+        function getValueClass(value) {
+            if (typeof value === 'string') {
+                if (value.includes('Low') || value.includes('(Low)')) return 'low';
+                if (value.includes('Medium') || value.includes('(Medium)')) return 'medium';
+                if (value.includes('(High)') && !value.includes('Very')) return 'high';
+                if (value.includes('Very High') || value.includes('(Very High)')) return 'very-high';
+            }
+            return 'unknown';
+        }
+
+        function getStatusOptions(currentStatus) {
+            const statuses = ['new', 'contacted', 'qualified', 'sold', 'rejected'];
+            return statuses
+                .filter(status => status !== currentStatus)
+                .map(status => `<option value="${status}">${status}</option>`)
+                .join('');
+        }
+
+        async function updateStatus(leadId, newStatus) {
+            if (!newStatus) return;
+
+            try {
+                const response = await fetch(`/api/admin/lead/${leadId}/status`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ status: newStatus })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Update local data
+                    const lead = allLeads.find(l => l.id === leadId);
+                    if (lead) {
+                        lead.status = newStatus;
+                    }
+                    
+                    updateStats();
+                    renderLeadsTable();
+                } else {
+                    alert('Error updating status: ' + data.error);
+                    loadLeads(); // Reload to reset
+                }
+            } catch (error) {
+                alert('Connection error updating status');
+                loadLeads(); // Reload to reset
+            }
+        }
+
+        async function deleteLead(leadId, contactName, caseType) {
+            // Show confirmation dialog
+            const confirmMessage = `⚠️ WARNING: Delete Lead Confirmation\n\n` +
+                                 `Contact: ${contactName}\n` +
+                                 `Case Type: ${caseType}\n` +
+                                 `Lead ID: ${leadId}\n\n` +
+                                 `This action will permanently delete this lead and all associated data.\n` +
+                                 `This action CANNOT be undone.\n\n` +
+                                 `Are you sure you want to delete this lead?`;
+
+            if (!confirm(confirmMessage)) {
+                return;
+            }
+
+            // Second confirmation for extra safety
+            const finalConfirm = confirm(`FINAL CONFIRMATION\n\nYou are about to permanently delete the lead for "${contactName}".\n\nClick OK to DELETE or Cancel to abort.`);
+            
+            if (!finalConfirm) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/admin/lead/${leadId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Remove from local data
+                    const leadIndex = allLeads.findIndex(l => l.id === leadId);
+                    if (leadIndex > -1) {
+                        allLeads.splice(leadIndex, 1);
+                    }
+                    
+                    const filteredIndex = filteredLeads.findIndex(l => l.id === leadId);
+                    if (filteredIndex > -1) {
+                        filteredLeads.splice(filteredIndex, 1);
+                    }
+                    
+                    updateStats();
+                    renderLeadsTable();
+                    
+                    // Show success message
+                    alert(`✅ Lead deleted successfully!\n\nContact: ${contactName}\nAlso deleted ${data.deleted_logs} associated session logs.`);
+                } else {
+                    alert('Error deleting lead: ' + data.error);
+                }
+            } catch (error) {
+                alert('Connection error deleting lead. Please try again.');
+                console.error('Delete error:', error);
+            }
+        }
+
+        async function viewLead(leadId) {
+            try {
+                const response = await fetch(`/api/admin/lead/${leadId}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    showLeadDetails(data.lead);
+                } else {
+                    alert('Error loading lead details: ' + data.error);
+                }
+            } catch (error) {
+                alert('Connection error loading lead details');
+            }
+        }
+
+        function showLeadDetails(lead) {
+            const modal = document.getElementById('leadModal');
+            const detailsContainer = document.getElementById('leadDetails');
+
+            const createdDate = new Date(lead.created_at).toLocaleString('en-GB');
+
+            const formattedValue = formatCommercialValue(lead.estimated_commercial_value);
+            
+            detailsContainer.innerHTML = `
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-label">Contact Name</div>
+                        <div class="detail-value">${lead.contact_name || 'Not provided'}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Email</div>
+                        <div class="detail-value">${lead.contact_email || 'Not provided'}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Phone</div>
+                        <div class="detail-value">${lead.contact_number || 'Not provided'}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Postcode</div>
+                        <div class="detail-value">${lead.post_code || 'Not provided'}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Case Type</div>
+                        <div class="detail-value"><span class="case-type-badge">${formatCaseType(lead.case_type)}</span></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Commercial Value</div>
+                        <div class="detail-value"><span class="value-badge value-${getValueClass(formattedValue)}">${formattedValue}</span></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Status</div>
+                        <div class="detail-value"><span class="status-badge status-${lead.status}">${lead.status}</span></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Created</div>
+                        <div class="detail-value">${createdDate}</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <div class="detail-label" style="margin-bottom: 10px;">Case Summary</div>
+                    <div style="background: white; padding: 15px; border-radius: 8px; border: 1px solid #e9ecef;">
+                        ${lead.case_summary || 'No summary available'}
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <div class="detail-label" style="margin-bottom: 10px;">AI Confidence Scores</div>
+                    <div class="detail-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                        <div class="detail-item">
+                            <div class="detail-label">Case Type</div>
+                            <div class="detail-value">
+                                <span class="confidence-score confidence-${getConfidenceClass(lead.confidence_case_type || 0)}">
+                                    ${Math.round((lead.confidence_case_type || 0) * 100)}%
+                                </span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Summary Quality</div>
+                            <div class="detail-value">
+                                <span class="confidence-score confidence-${getConfidenceClass(lead.confidence_summary || 0)}">
+                                    ${Math.round((lead.confidence_summary || 0) * 100)}%
+                                </span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Contact Details</div>
+                            <div class="detail-value">
+                                <span class="confidence-score confidence-${getConfidenceClass(lead.confidence_contacts || 0)}">
+                                    ${Math.round((lead.confidence_contacts || 0) * 100)}%
+                                </span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Postcode</div>
+                            <div class="detail-value">
+                                <span class="confidence-score confidence-${getConfidenceClass(lead.confidence_post_code || 0)}">
+                                    ${Math.round((lead.confidence_post_code || 0) * 100)}%
+                                </span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Value Estimate</div>
+                            <div class="detail-value">
+                                <span class="confidence-score confidence-${getConfidenceClass(lead.confidence_value || 0)}">
+                                    ${Math.round((lead.confidence_value || 0) * 100)}%
+                                </span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">User Credibility</div>
+                            <div class="detail-value">
+                                <span class="confidence-score confidence-${getConfidenceClass(lead.confidence_credibility || 0)}">
+                                    ${Math.round((lead.confidence_credibility || 0) * 100)}%
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                ${lead.reasoning_notes ? `
+                    <div style="margin-top: 20px;">
+                        <div class="detail-label" style="margin-bottom: 10px;">AI Reasoning Notes</div>
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #2d5016; font-style: italic;">
+                            ${lead.reasoning_notes}
+                        </div>
+                    </div>
+                ` : ''}
+
+                ${lead.full_session_data && lead.full_session_data.conversation_log ? `
+                    <div style="margin-top: 20px;">
+                        <div class="detail-label" style="margin-bottom: 10px;">Conversation Log</div>
+                        <div class="conversation-log">
+                            ${lead.full_session_data.conversation_log.map(msg => `
+                                <div class="conversation-message ${msg.role}">
+                                    <div class="message-role">${msg.role.toUpperCase()}</div>
+                                    <div class="message-content">${msg.content}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+            `;
+
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('leadModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('leadModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INDEKS.Legal - Free Legal Triage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c59 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            height: 80px;
+            width: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .header-text h1 {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+            font-weight: 300;
+        }
+
+        .header-text p {
+            font-size: 1.2em;
+            color: #d4af37;
+            font-weight: 300;
+        }
+
+        .hero {
+            padding: 30px 0 20px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            color: #2d5016;
+            font-weight: 400;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-divider {
+            width: 80%;
+            max-width: 600px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent 0%, #4a7c59 20%, #2d5016 50%, #4a7c59 80%, transparent 100%);
+            margin: 40px auto;
+            border-radius: 2px;
+        }
+
+        .quick-action {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .chat-now-btn {
+            display: inline-block;
+            padding: 20px 50px;
+            background: linear-gradient(135deg, #d4af37, #b8941f);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.4em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+            border: none;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+
+        .chat-now-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.5);
+            background: linear-gradient(135deg, #b8941f, #d4af37);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4); }
+            50% { box-shadow: 0 8px 35px rgba(212, 175, 55, 0.6); }
+            100% { box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4); }
+        }
+
+        .sticky-chat-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #d4af37, #b8941f);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+            opacity: 0;
+            transform: translateY(-20px);
+            pointer-events: none;
+        }
+
+        .sticky-chat-btn.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+        .sticky-chat-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #2d5016, #4a7c59);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+        }
+
+        .modal-header h2 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .modal-header p {
+            font-size: 1.1em;
+            color: #d4af37;
+            font-weight: 500;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .disclaimer-section {
+            margin-bottom: 25px;
+        }
+
+        .disclaimer-section h3 {
+            color: #2d5016;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .disclaimer-section p {
+            color: #444;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border: 2px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .warning-box h4 {
+            color: #856404;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .warning-box p {
+            color: #856404;
+            font-weight: 500;
+        }
+
+        .agreement-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 2px solid #e9ecef;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            cursor: pointer;
+        }
+
+        .checkbox-container label {
+            color: #2d5016;
+            font-weight: 600;
+            font-size: 1.1em;
+            cursor: pointer;
+            line-height: 1.5;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            padding-top: 20px;
+        }
+
+        .modal-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-continue {
+            background: linear-gradient(135deg, #2d5016, #4a7c59);
+            color: white;
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-continue.enabled {
+            opacity: 1;
+            cursor: pointer;
+        }
+
+        .btn-continue.enabled:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(45, 80, 22, 0.3);
+        }
+
+        .btn-cancel {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        /* Feature Modal Styles */
+        .feature-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 3000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-modal-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .feature-modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+            position: relative;
+            transform: translateY(50px);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-modal-overlay.show .feature-modal-content {
+            transform: translateY(0);
+        }
+
+        .feature-modal-header {
+            background: linear-gradient(135deg, #2d5016, #4a7c59);
+            color: white;
+            padding: 30px;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .feature-modal-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2.5em;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .feature-modal-header h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .feature-modal-header .subtitle {
+            color: #d4af37;
+            font-size: 1.1em;
+            font-weight: 300;
+        }
+
+        .feature-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 1.5em;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .feature-modal-body {
+            padding: 40px;
+        }
+
+        .feature-highlight {
+            background: linear-gradient(135deg, #f0f8f0 0%, #e8f5e8 100%);
+            border: 2px solid #4a7c59;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .feature-highlight h3 {
+            color: #2d5016;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-highlight p {
+            color: #2d5016;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list .check-icon {
+            color: #4a7c59;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-top: 2px;
+        }
+
+        .feature-modal-footer {
+            background: #f8f9fa;
+            padding: 25px 40px;
+            border-radius: 0 0 20px 20px;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+
+        .feature-cta-btn {
+            background: linear-gradient(135deg, #d4af37, #b8941f);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .feature-cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .feature-modal-content {
+                margin: 10px;
+                max-height: 90vh;
+            }
+            
+            .feature-modal-header,
+            .feature-modal-body,
+            .feature-modal-footer {
+                padding: 20px;
+            }
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .feature {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            cursor: pointer;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #2d5016, #4a7c59);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2em;
+            color: white;
+        }
+
+        .feature h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #2d5016;
+        }
+
+        .feature p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .cta-section {
+            background: white;
+            padding: 60px 0;
+            margin: 60px 0;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .cta-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #2d5016;
+        }
+
+        .cta-section p {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, #2d5016, #4a7c59);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(45, 80, 22, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(45, 80, 22, 0.4);
+            background: linear-gradient(135deg, #4a7c59, #2d5016);
+        }
+
+        .how-it-works {
+            padding: 60px 0;
+        }
+
+        .how-it-works h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: #2d5016;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #d4af37, #b8941f);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .step h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            color: #2d5016;
+        }
+
+        .step p {
+            color: #666;
+        }
+
+        .disclaimer {
+            background: #2d5016;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .disclaimer p {
+            max-width: 1000px;
+            margin: 0 auto;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        .disclaimer strong {
+            color: #d4af37;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero h2 {
+                font-size: 2.2em;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1em;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <div class="header-content">
+                <img src="/static/image.png.jpg" alt="INDEKS.Legal Logo" class="logo">
+                <div class="header-text">
+                    <h1><b>INDEKS.Legal</b></h1>
+                    <p><b></b>Free Case Review • Connect Today</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <section class="hero">
+            <h2>Do You Have a Legal Case?</h2>
+            <p class="subtitle">
+                Get free, expert legal guidance in minutes. Our AI-powered legal assistant listens to your situation, assesses whether you have a case worth pursuing, and explains your options clearly. For simple matters, we'll guide you through next steps; for complex cases, we'll connect you with the right solicitor automatically.
+            </p>
+        </section>
+
+        <div class="quick-action">
+            <button onclick="showModal()" class="chat-now-btn">💬 Click to Chat Now</button>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <section class="features">
+            <div class="feature" onclick="openFeatureModal('ukLaw')">
+                <div class="feature-icon">⚖️</div>
+                <h3>Expert UK Law Assessment</h3>
+                <p>Our AI Legal Assistant is trained exclusively on UK law to assess your situation and determine if you may have a valid legal case worth pursuing.</p>
+            </div>
+            <div class="feature" onclick="openFeatureModal('confidential')">
+                <div class="feature-icon">🔒</div>
+                <h3>Completely Confidential</h3>
+                <p>Your conversation is private and secure. We only share your details with solicitors if you choose to proceed with a potential case.</p>
+            </div>
+            <div class="feature" onclick="openFeatureModal('freeService')">
+                <div class="feature-icon">🆓</div>
+                <h3>No Charges or Hidden Fees</h3>
+                <p>Our service is free for all - if your case can be resolved by our AI assistant, you'll pay nothing. For more complex cases where a human solicitor is essential, they will discuss their fees with you after we connect you.</p>
+            </div>
+            <div class="feature" onclick="openFeatureModal('localMatching')">
+                <div class="feature-icon">📍</div>
+                <h3>Local Solicitor Matching</h3>
+                <p>We connect you with qualified solicitors in your local area who specialize in your type of legal matter.</p>
+            </div>
+            <div class="feature" onclick="openFeatureModal('quickEasy')">
+                <div class="feature-icon">⚡</div>
+                <h3>Quick & Easy</h3>
+                <p>Get answers in minutes, not hours. Our streamlined process gets you the information you need fast.</p>
+            </div>
+            <div class="feature" onclick="openFeatureModal('ukFocused')">
+                <div class="feature-icon">🎯</div>
+                <h3>UK Law Focused</h3>
+                <p>Specifically designed to understand UK law, so you won't get unhelpful responses that reference American law or other irrelevant legal systems.</p>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>Ready to Find Out?</h2>
+            <p>
+                Check your case for free today. Quick, simple guidance to save time, avoid unnecessary costs, and give you peace of mind.
+            </p>
+            <button onclick="showModal()" class="btn">Start Free Legal Triage</button>
+        </section>
+
+        <section class="how-it-works">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Tell Us Your Story</h3>
+                    <p>Describe your legal situation to our AI triage specialist in a natural conversation.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Get Expert Guidance</h3>
+                    <p>Our system analyzes your case using UK legal expertise to determine its validity.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Connect with Solicitors</h3>
+                    <p>If you have a potential case, we'll connect you with qualified local solicitors.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Get Professional Help</h3>
+                    <p>Receive proper legal representation from experienced professionals in your area.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="disclaimer">
+        <div class="container">
+            <p>
+                <strong>Legal Disclaimer:</strong> INDEKS.Legal provides AI-powered legal triage services for informational purposes only. This service does not constitute legal advice and does not create a solicitor-client relationship. For specific legal advice, always consult a qualified legal professional. The information provided is without warranty and INDEKS.Legal accepts no liability for any action taken as a result of information accessed through this service.
+            </p>
+        </div>
+    </div>
+
+    <!-- Sticky floating chat button -->
+    <button onclick="showModal()" class="sticky-chat-btn" id="stickyBtn">💬 Start Chat</button>
+
+    <!-- Feature Modals -->
+    <!-- UK Law Assessment Modal -->
+    <div class="feature-modal-overlay" id="ukLawModal">
+        <div class="feature-modal-content">
+            <div class="feature-modal-header">
+                <button class="feature-modal-close" onclick="closeFeatureModal('ukLaw')">&times;</button>
+                <div class="feature-modal-icon">⚖️</div>
+                <h2>Expert UK Law Assessment</h2>
+                <p class="subtitle">Qualified Legal Knowledge, Not Internet Opinion</p>
+            </div>
+            <div class="feature-modal-body">
+                <div class="feature-highlight">
+                    <h3>🎯 Trained on Authoritative Sources Only</h3>
+                    <p>Our AI Legal Assistant is specifically trained and restricted to access only qualified legal information from official UK sources. This ensures you receive accurate, relevant guidance based on actual law, not random internet opinions.</p>
+                </div>
+
+                <h3>📚 Our Legal Assistant Only Uses:</h3>
+                <ul class="feature-list">
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>Government Official Sources:</strong> GOV.UK legislation, statutory instruments, and official legal guidance
+                        </div>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>Court Judgments:</strong> Published case law from UK courts including Supreme Court, Court of Appeal, and High Court decisions
+                        </div>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>Legal Databases:</strong> Westlaw, LexisNexis, and other professional legal databases used by qualified solicitors
+                        </div>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>Professional Legal Texts:</strong> Authoritative legal commentaries and practitioner guides from established legal publishers
+                        </div>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>Regulatory Body Guidance:</strong> Official guidance from the Solicitors Regulation Authority, Bar Council, and other professional bodies
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="feature-highlight">
+                    <h3>🚫 What We DON'T Use</h3>
+                    <p>Unlike generic AI systems, our Legal Assistant is specifically prevented from accessing unqualified sources like general websites, forums, blogs, or unverified legal content. This means you won't get misleading advice based on outdated or incorrect information found elsewhere on the internet.</p>
+                </div>
+
+                <p><strong>The Result:</strong> When you ask our Legal Assistant about your situation, you're getting guidance based on the same authoritative UK legal sources that qualified solicitors use - not random internet opinions or American legal advice that doesn't apply to your case.</p>
+            </div>
+            <div class="feature-modal-footer">
+                <button class="feature-cta-btn" onclick="closeFeatureModal('ukLaw'); showModal();">
+                    Try Our Legal Assistant Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confidential Modal -->
+    <div class="feature-modal-overlay" id="confidentialModal">
+        <div class="feature-modal-content">
+            <div class="feature-modal-header">
+                <button class="feature-modal-close" onclick="closeFeatureModal('confidential')">&times;</button>
+                <div class="feature-modal-icon">🔒</div>
+                <h2>Completely Confidential</h2>
+                <p class="subtitle">Your Privacy, Our Priority</p>
+            </div>
+            <div class="feature-modal-body">
+                <div class="feature-highlight">
+                    <h3>🛡️ Data Storage Based on Your Needs</h3>
+                    <p>We only store the data we need based on how we can help you. Your privacy is protected at every step, and you always know exactly what we're doing with your information.</p>
+                </div>
+
+                <h3>📋 Two Different Scenarios:</h3>
+
+                <div style="background: #e8f5e8; border-left: 4px solid #4a7c59; padding: 20px; margin: 20px 0; border-radius: 0 10px 10px 0;">
+                    <h4 style="color: #2d5016; margin-bottom: 10px;">✅ Case Resolved by AI Assistant</h4>
+                    <p style="color: #2d5016; margin: 0;">If our AI can solve your case without involving a solicitor, we only save the minimal data required for GDPR compliance. Your full conversation remains private and is not stored long-term.</p>
+                </div>
+
+                <div style="background: #fff3cd; border-left: 4px solid #d4af37; padding: 20px; margin: 20px 0; border-radius: 0 10px 10px 0;">
+                    <h4 style="color: #856404; margin-bottom: 10px;">⚖️ Solicitor Connection Required</h4>
+                    <p style="color: #856404; margin: 0;">If you need a solicitor, we may receive a commission from our legal partners in return for providing your contact details and an AI-generated case summary. This helps us keep the service free for you.</p>
+                </div>
+
+                <div class="feature-highlight">
+                    <h3>🔐 Your Full Conversation Stays Private</h3>
+                    <p><strong>Unless you give direct consent, we will NEVER release your full conversation transcript.</strong> Solicitors only receive your contact details and a professional case summary - not the personal details of everything you shared with our Legal Assistant.</p>
+                </div>
+
+                <h3>🎯 What This Means for You:</h3>
+                <ul class="feature-list">
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>Complete Confidentiality:</strong> Share your situation openly - your full conversation is protected
+                        </div>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>Transparent Business Model:</strong> We're honest about how we make money (solicitor referral commissions)
+                        </div>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>Professional Summaries Only:</strong> Solicitors get case facts, not personal conversation details
+                        </div>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>GDPR Compliant:</strong> We follow all UK data protection laws and only keep what's necessary
+                        </div>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>You Stay in Control:</strong> No surprises - you'll always know what we're sharing and why
+                        </div>
+                    </li>
+                </ul>
+
+                <p><strong>Bottom Line:</strong> You can be totally confident that whatever you share with our Legal Assistant remains confidential. We only use your information to help you get the legal assistance you need, and we're completely transparent about how our service works.</p>
+            </div>
+            <div class="feature-modal-footer">
+                <button class="feature-cta-btn" onclick="closeFeatureModal('confidential'); showModal();">
+                    Start Your Confidential Assessment
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Free Service Modal -->
+    <div class="feature-modal-overlay" id="freeServiceModal">
+        <div class="feature-modal-content">
+            <div class="feature-modal-header">
+                <button class="feature-modal-close" onclick="closeFeatureModal('freeService')">&times;</button>
+                <div class="feature-modal-icon">🆓</div>
+                <h2>No Charges or Hidden Fees</h2>
+                <p class="subtitle">Genuinely Free Service - You're Always in Control</p>
+            </div>
+            <div class="feature-modal-body">
+                <div class="feature-highlight">
+                    <h3>💯 Completely Free Service</h3>
+                    <p>Everything that happens on this website - from this landing page through your entire conversation with our Legal Assistant - is completely free. We will never ask for payment details and we will never charge you anything.</p>
+                </div>
+
+                <h3>🚨 Important: If You've Been Charged</h3>
+                <div style="background: #ffebee; border-left: 4px solid #f44336; padding: 20px; margin: 20px 0; border-radius: 0 10px 10px 0;">
+                    <h4 style="color: #c62828; margin-bottom: 10px;">⚠️ That Wasn't Us!</h4>
+                    <p style="color: #c62828; margin: 0;"><strong>If you have been charged by any website to access this service, that was NOT us.</strong> You should immediately challenge this charge with your bank or credit card company. Our service is genuinely free and always will be.</p>
+                </div>
+
+                <h3>🎯 How Our Free Model Works:</h3>
+
+                <div style="background: #e8f5e8; border-left: 4px solid #4a7c59; padding: 20px; margin: 20px 0; border-radius: 0 10px 10px 0;">
+                    <h4 style="color: #2d5016; margin-bottom: 10px;">✅ Simple Cases - Completely Free</h4>
+                    <p style="color: #2d5016; margin: 0;">If our AI Legal Assistant can help resolve your issue, guide you through next steps, or provide the clarity you need - that's it. No charges, no follow-up fees, nothing.</p>
+                </div>
+
+                <div style="background: #fff3cd; border-left: 4px solid #d4af37; padding: 20px; margin: 20px 0; border-radius: 0 10px 10px 0;">
+                    <h4 style="color: #856404; margin-bottom: 10px;">⚖️ Complex Cases - You Choose</h4>
+                    <p style="color: #856404; margin: 0;">If we assess that your case needs professional legal representation, we'll connect you with qualified solicitors. They will discuss their fees with you directly <strong>before</strong> you become their client. You're completely in control.</p>
+                </div>
+
+                <div class="feature-highlight">
+                    <h3>🛡️ Your Protection - No Nasty Surprises</h3>
+                    <p><strong>You are always in control.</strong> If a solicitor wants to take on your case, they must clearly explain their fees and get your agreement before any work begins. No hidden costs, no surprise bills, no pressure.</p>
+                </div>
+
+                <h3>🎯 What This Means for You:</h3>
+                <ul class="feature-list">
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>Zero Risk:</strong> Use our service with complete confidence - it costs you nothing
+                        </div>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>No Payment Details:</strong> We never ask for credit cards, bank details, or any payment information
+                        </div>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>Transparent Process:</strong> If you need a solicitor, they explain their fees upfront before you commit
+                        </div>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>Your Choice Always:</strong> You decide whether to proceed with paid legal representation or not
+                        </div>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>No Pressure:</strong> We connect you with solicitors, but there's never any obligation to use them
+                        </div>
+                    </li>
+                </ul>
+
+                <p><strong>Bottom Line:</strong> Our mission is to provide free legal guidance to everyone who needs it. We only make money if we successfully connect complex cases with solicitors - and even then, you're always in complete control of whether you want to proceed with paid representation.</p>
+            </div>
+            <div class="feature-modal-footer">
+                <button class="feature-cta-btn" onclick="closeFeatureModal('freeService'); showModal();">
+                    Get Your Free Legal Assessment
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Local Matching Modal -->
+    <div class="feature-modal-overlay" id="localMatchingModal">
+        <div class="feature-modal-content">
+            <div class="feature-modal-header">
+                <button class="feature-modal-close" onclick="closeFeatureModal('localMatching')">&times;</button>
+                <div class="feature-modal-icon">📍</div>
+                <h2>Local Solicitor Matching</h2>
+                <p class="subtitle">Quality Local Legal Representation, Not Distant Call Centers</p>
+            </div>
+            <div class="feature-modal-body">
+                <div class="feature-highlight">
+                    <h3>🎯 Why Local Matters</h3>
+                    <p>If our assessment indicates you need professional legal representation, we connect you with qualified solicitors who can actually serve you properly - not distant firms who might reject your case or be unable to meet you in person.</p>
+                </div>
+
+                <h3>📮 How We Use Your Postcode</h3>
+                <div style="background: #e3f2fd; border-left: 4px solid #1976d2; padding: 20px; margin: 20px 0; border-radius: 0 10px 10px 0;">
+                    <h4 style="color: #0d47a1; margin-bottom: 10px;">🏠 Local Area Matching Only</h4>
+                    <p style="color: #0d47a1; margin: 0;">We ask for your postcode area <strong>only</strong> to connect you with solicitors who can serve your location effectively. This ensures you get genuine local representation, not a catch-all firm that might be hundreds of miles away.</p>
+                </div>
+
+                <h3>🚫 What We Avoid:</h3>
+                <ul class="feature-list">
+                    <li>
+                        <span style="color: #f44336; font-weight: bold; font-size: 1.2em; margin-top: 2px;">✗</span>
+                        <div>
+                            <strong>Distant Call Centers:</strong> Large firms that handle cases remotely without local knowledge or presence
+                        </div>
+                    </li>
+                    <li>
+                        <span style="color: #f44336; font-weight: bold; font-size: 1.2em; margin-top: 2px;">✗</span>
+                        <div>
+                            <strong>Rejection Due to Distance:</strong> Solicitors who won't take your case because they're too far away to serve you properly
+                        </div>
+                    </li>
+                    <li>
+                        <span style="color: #f44336; font-weight: bold; font-size: 1.2em; margin-top: 2px;">✗</span>
+                        <div>
+                            <strong>Travel Limitations:</strong> Firms that can't meet you in person or attend local court hearings
+                        </div>
+                    </li>
+                    <li>
+                        <span style="color: #f44336; font-weight: bold; font-size: 1.2em; margin-top: 2px;">✗</span>
+                        <div>
+                            <strong>Generic Services:</strong> One-size-fits-all legal services that don't understand your local area
+                        </div>
+                    </li>
+                </ul>
+
+                <h3>✅ What You Get Instead:</h3>
+                <ul class="feature-list">
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>Genuine Local Presence:</strong> Solicitors with offices in or near your area who understand local issues
+                        </div>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>Face-to-Face Meetings:</strong> Ability to meet your solicitor in person when needed, not just phone calls
+                        </div>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>Local Court Knowledge:</strong> Familiarity with your local courts, procedures, and legal landscape
+                        </div>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>Specialized Expertise:</strong> Solicitors who specialize in your specific type of legal matter
+                        </div>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>Willing to Serve:</strong> Legal professionals who actively want to take cases in your area
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="feature-highlight">
+                    <h3>🏆 Better Outcomes Through Local Connection</h3>
+                    <p>Local solicitors provide better service because they understand your area, can meet you in person, know the local courts, and are invested in serving your community. This means better communication, more personalized service, and ultimately better results for your case.</p>
+                </div>
+
+                <p><strong>The Result:</strong> When we connect you with a solicitor, you're getting someone who can actually help you effectively - not a distant firm that treats you like just another case number or might reject you due to location constraints.</p>
+            </div>
+            <div class="feature-modal-footer">
+                <button class="feature-cta-btn" onclick="closeFeatureModal('localMatching'); showModal();">
+                    Find My Local Legal Help
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick & Easy Modal -->
+    <div class="feature-modal-overlay" id="quickEasyModal">
+        <div class="feature-modal-content">
+            <div class="feature-modal-header">
+                <button class="feature-modal-close" onclick="closeFeatureModal('quickEasy')">&times;</button>
+                <div class="feature-modal-icon">⚡</div>
+                <h2>Quick & Easy</h2>
+                <p class="subtitle">Real-Time Legal Guidance When You Need It</p>
+            </div>
+            <div class="feature-modal-body">
+                <div class="feature-highlight">
+                    <h3>⚡ Instant Expert Responses</h3>
+                    <p>Our expertly trained AI Legal Assistant responds to your queries in seconds, asking relevant follow-up questions and personalizing the service as it goes to ensure you receive the best guidance possible.</p>
+                </div>
+
+                <h3>🚫 No More Frustrating Legal Research:</h3>
+                <ul class="feature-list">
+                    <li>
+                        <span style="color: #f44336; font-weight: bold; font-size: 1.2em; margin-top: 2px;">✗</span>
+                        <div>
+                            <strong>Dredging Through Complex Legislation:</strong> No more spending hours trying to decode legal jargon buried in government websites
+                        </div>
+                    </li>
+                    <li>
+                        <span style="color: #f44336; font-weight: bold; font-size: 1.2em; margin-top: 2px;">✗</span>
+                        <div>
+                            <strong>Posting to Legal Forums:</strong> No more hoping someone qualified will respond to your question within a few hours (or days)
+                        </div>
+                    </li>
+                    <li>
+                        <span style="color: #f44336; font-weight: bold; font-size: 1.2em; margin-top: 2px;">✗</span>
+                        <div>
+                            <strong>Generic Google Searches:</strong> No more wading through irrelevant or outdated information that might not apply to UK law
+                        </div>
+                    </li>
+                    <li>
+                        <span style="color: #f44336; font-weight: bold; font-size: 1.2em; margin-top: 2px;">✗</span>
+                        <div>
+                            <strong>Waiting for Appointments:</strong> No more booking consultations weeks in advance just to ask basic questions
+                        </div>
+                    </li>
+                </ul>
+
+                <h3>✅ What You Get Instead:</h3>
+                <div style="background: #e8f5e8; border-left: 4px solid #4a7c59; padding: 20px; margin: 20px 0; border-radius: 0 10px 10px 0;">
+                    <h4 style="color: #2d5016; margin-bottom: 15px;">🎯 Intelligent, Personalized Service</h4>
+                    <ul class="feature-list" style="margin: 0;">
+                        <li style="border-bottom: none; padding: 5px 0;">
+                            <span class="check-icon">✓</span>
+                            <div><strong>Seconds Response Time:</strong> Get answers immediately, not after hours of research</div>
+                        </li>
+                        <li style="border-bottom: none; padding: 5px 0;">
+                            <span class="check-icon">✓</span>
+                            <div><strong>Relevant Follow-Up Questions:</strong> The AI asks the right questions to understand your specific situation</div>
+                        </li>
+                        <li style="border-bottom: none; padding: 5px 0;">
+                            <span class="check-icon">✓</span>
+                            <div><strong>Personalized Guidance:</strong> Tailored advice that adapts to your unique circumstances</div>
+                        </li>
+                        <li style="border-bottom: none; padding: 5px 0;">
+                            <span class="check-icon">✓</span>
+                            <div><strong>Real-Time Interaction:</strong> Dynamic conversation that evolves as we learn more about your case</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <h3>🕐 Time Comparison:</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0;">
+                    <div style="background: #ffebee; border: 2px solid #f44336; border-radius: 10px; padding: 20px; text-align: center;">
+                        <h4 style="color: #c62828; margin-bottom: 10px;">❌ Traditional Method</h4>
+                        <div style="font-size: 2em; color: #c62828; font-weight: bold;">2-8 Hours</div>
+                        <p style="color: #c62828; margin: 10px 0 0 0; font-size: 0.9em;">Research + Wait + Maybe Get Answer</p>
+                    </div>
+                    <div style="background: #e8f5e8; border: 2px solid #4a7c59; border-radius: 10px; padding: 20px; text-align: center;">
+                        <h4 style="color: #2d5016; margin-bottom: 10px;">✅ Our AI Assistant</h4>
+                        <div style="font-size: 2em; color: #2d5016; font-weight: bold;">2-5 Minutes</div>
+                        <p style="color: #2d5016; margin: 10px 0 0 0; font-size: 0.9em;">Complete Assessment + Clear Guidance</p>
+                    </div>
+                </div>
+
+                <div class="feature-highlight">
+                    <h3>🎯 Smart Legal Guidance, Not Generic Advice</h3>
+                    <p>Unlike generic search results or forum responses, our AI Legal Assistant provides guidance specifically tailored to UK law and your individual situation. It learns about your case as the conversation progresses, asking the right questions to give you the most relevant and helpful guidance possible.</p>
+                </div>
+
+                <p><strong>The Result:</strong> Get the legal clarity you need in minutes, not hours. No more frustration, no more waiting, no more wondering if the information you found online actually applies to your situation.</p>
+            </div>
+            <div class="feature-modal-footer">
+                <button class="feature-cta-btn" onclick="closeFeatureModal('quickEasy'); showModal();">
+                    Get Instant Legal Guidance
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- UK Focused Modal -->
+    <div class="feature-modal-overlay" id="ukFocusedModal">
+        <div class="feature-modal-content">
+            <div class="feature-modal-header">
+                <button class="feature-modal-close" onclick="closeFeatureModal('ukFocused')">&times;</button>
+                <div class="feature-modal-icon">🎯</div>
+                <h2>UK Law Focused</h2>
+                <p class="subtitle">Exclusively UK Legal Knowledge - No Irrelevant Information</p>
+            </div>
+            <div class="feature-modal-body">
+                <div class="feature-highlight">
+                    <h3>🇬🇧 Built for UK Law Only</h3>
+                    <p>Our AI Legal Assistant is specifically designed to understand UK law. You won't get unhelpful responses that reference American law, Australian legislation, or any other irrelevant legal systems that don't apply to your situation.</p>
+                </div>
+
+                <h3>🚫 What You WON'T Get:</h3>
+                <ul class="feature-list">
+                    <li>
+                        <span style="color: #f44336; font-weight: bold; font-size: 1.2em; margin-top: 2px;">✗</span>
+                        <div>
+                            <strong>American Legal Advice:</strong> No confusing references to US federal law, state laws, or American court procedures
+                        </div>
+                    </li>
+                    <li>
+                        <span style="color: #f44336; font-weight: bold; font-size: 1.2em; margin-top: 2px;">✗</span>
+                        <div>
+                            <strong>Generic International Law:</strong> No irrelevant information from other countries' legal systems
+                        </div>
+                    </li>
+                    <li>
+                        <span style="color: #f44336; font-weight: bold; font-size: 1.2em; margin-top: 2px;">✗</span>
+                        <div>
+                            <strong>Outdated or Incorrect Information:</strong> No random internet opinions or unverified legal content
+                        </div>
+                    </li>
+                    <li>
+                        <span style="color: #f44336; font-weight: bold; font-size: 1.2em; margin-top: 2px;">✗</span>
+                        <div>
+                            <strong>Confusing Mixed Jurisdictions:</strong> No wondering if the advice applies to your situation in the UK
+                        </div>
+                    </li>
+                </ul>
+
+                <h3>✅ What Makes Us UK-Focused:</h3>
+                <div style="background: #e8f5e8; border-left: 4px solid #4a7c59; padding: 20px; margin: 20px 0; border-radius: 0 10px 10px 0;">
+                    <h4 style="color: #2d5016; margin-bottom: 15px;">🎯 Exclusively UK Legal Sources</h4>
+                    <ul class="feature-list" style="margin: 0;">
+                        <li style="border-bottom: none; padding: 8px 0;">
+                            <span class="check-icon">✓</span>
+                            <div><strong>UK Government Sources:</strong> GOV.UK legislation, statutory instruments, official guidance</div>
+                        </li>
+                        <li style="border-bottom: none; padding: 8px 0;">
+                            <span class="check-icon">✓</span>
+                            <div><strong>UK Court Decisions:</strong> Supreme Court, Court of Appeal, High Court judgments</div>
+                        </li>
+                        <li style="border-bottom: none; padding: 8px 0;">
+                            <span class="check-icon">✓</span>
+                            <div><strong>UK Legal Databases:</strong> Professional resources used by UK solicitors</div>
+                        </li>
+                        <li style="border-bottom: none; padding: 8px 0;">
+                            <span class="check-icon">✓</span>
+                            <div><strong>UK Regulatory Bodies:</strong> SRA, Bar Council, and other UK professional guidance</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <h3>🎯 Why This Matters for You:</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0;">
+                    <div style="background: #ffebee; border: 2px solid #f44336; border-radius: 10px; padding: 20px;">
+                        <h4 style="color: #c62828; margin-bottom: 10px; text-align: center;">❌ Generic AI Systems</h4>
+                        <ul style="list-style: none; padding: 0; margin: 0; color: #c62828; font-size: 0.9em;">
+                            <li style="padding: 3px 0;">• Mixed jurisdictions</li>
+                            <li style="padding: 3px 0;">• American law references</li>
+                            <li style="padding: 3px 0;">• Confusing advice</li>
+                            <li style="padding: 3px 0;">• "Check your local laws"</li>
+                        </ul>
+                    </div>
+                    <div style="background: #e8f5e8; border: 2px solid #4a7c59; border-radius: 10px; padding: 20px;">
+                        <h4 style="color: #2d5016; margin-bottom: 10px; text-align: center;">✅ Our UK-Focused AI</h4>
+                        <ul style="list-style: none; padding: 0; margin: 0; color: #2d5016; font-size: 0.9em;">
+                            <li style="padding: 3px 0;">• Pure UK law knowledge</li>
+                            <li style="padding: 3px 0;">• Relevant case examples</li>
+                            <li style="padding: 3px 0;">• Clear, applicable advice</li>
+                            <li style="padding: 3px 0;">• "Under UK law..."</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-highlight">
+                    <h3>🔒 Trained and Restricted for UK Excellence</h3>
+                    <p>Unlike generic AI systems that pull from global sources, our Legal Assistant is specifically <strong>trained and restricted</strong> to access only authoritative UK legal sources. This means every response is relevant, accurate, and directly applicable to your situation under UK law.</p>
+                </div>
+
+                <h3>🎯 The Complete UK Legal Solution:</h3>
+                <ul class="feature-list">
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>UK-Specific Assessment:</strong> Evaluates your case under UK legal standards only
+                        </div>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>Relevant Case Examples:</strong> References UK court decisions that actually apply
+                        </div>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>Accurate Procedures:</strong> Explains UK legal processes, not foreign systems
+                        </div>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <div>
+                            <strong>Local Solicitor Matching:</strong> Connects you with UK-qualified legal professionals
+                        </div>
+                    </li>
+                </ul>
+
+                <p><strong>Full Circle Confidence:</strong> From your first question through to connecting with a local UK solicitor, every step is grounded in authentic UK legal knowledge. No confusion, no irrelevant information, no wondering if it applies to you - just clear, focused guidance based on the law that actually governs your situation.</p>
+            </div>
+            <div class="feature-modal-footer">
+                <button class="feature-cta-btn" onclick="closeFeatureModal('ukFocused'); showModal();">
+                    Start Your UK Legal Assessment Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legal Disclaimer Modal -->
+    <div class="modal-overlay" id="disclaimerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🤖 AI Legal Triage Service</h2>
+                <p>Important Information Before You Continue</p>
+            </div>
+            <div class="modal-body">
+                <div class="disclaimer-section">
+                    <h3>🎯 What This Service Provides</h3>
+                    <p>You are about to interact with an AI-powered legal triage system specifically trained in UK law. This system uses approved UK legal sources, regulations, statutes, and case law to provide preliminary guidance on your legal situation.</p>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Critical Legal Notice</h4>
+                    <p><strong>This AI system is NOT a qualified lawyer or solicitor.</strong> The information provided is for guidance purposes only and does not constitute legal advice.</p>
+                </div>
+
+                <div class="disclaimer-section">
+                    <h3>🔒 Important Limitations</h3>
+                    <p><strong>No Solicitor-Client Relationship:</strong> Using this service does not create any legal relationship between you and INDEKS.Legal or any legal professional.</p>
+                    <p><strong>No Legal Liability:</strong> You may not hold INDEKS.Legal liable for any action or lack of action taken as a result of information received through this service.</p>
+                    <p><strong>Information Only:</strong> All responses are provided for informational and educational purposes only.</p>
+                </div>
+
+                <div class="disclaimer-section">
+                    <h3>⚖️ When You Need Real Legal Advice</h3>
+                    <p>If our assessment indicates your case is complex enough to warrant professional legal representation, we will offer to connect you with qualified solicitors in your area who can provide proper legal advice and representation.</p>
+                </div>
+
+                <div class="agreement-section">
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="agreeCheckbox" onchange="toggleContinueButton()">
+                        <label for="agreeCheckbox">
+                            I understand and agree that this is an AI-powered information service only, not legal advice. I will not hold INDEKS.Legal liable for any outcomes based on information provided. I understand that no solicitor-client relationship is formed through this service.
+                        </label>
+                    </div>
+                    <div class="modal-buttons">
+                        <button class="modal-btn btn-cancel" onclick="closeModal()">Cancel</button>
+                        <button class="modal-btn btn-continue" id="continueBtn" onclick="proceedToTriage()" disabled>Continue to AI Triage</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Show/hide sticky button based on scroll position
+        window.addEventListener('scroll', function() {
+            const stickyBtn = document.getElementById('stickyBtn');
+            const quickAction = document.querySelector('.quick-action');
+            const quickActionRect = quickAction.getBoundingClientRect();
+            
+            // Show sticky button when the quick action button is out of view
+            if (quickActionRect.bottom < 0) {
+                stickyBtn.classList.add('visible');
+            } else {
+                stickyBtn.classList.remove('visible');
+            }
+        });
+
+        // Modal control functions
+        function showModal() {
+            document.getElementById('disclaimerModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeModal() {
+            document.getElementById('disclaimerModal').style.display = 'none';
+            document.body.style.overflow = 'auto'; // Restore scrolling
+            // Reset checkbox and button state
+            document.getElementById('agreeCheckbox').checked = false;
+            toggleContinueButton();
+        }
+
+        function toggleContinueButton() {
+            const checkbox = document.getElementById('agreeCheckbox');
+            const continueBtn = document.getElementById('continueBtn');
+            
+            if (checkbox.checked) {
+                continueBtn.disabled = false;
+                continueBtn.classList.add('enabled');
+            } else {
+                continueBtn.disabled = true;
+                continueBtn.classList.remove('enabled');
+            }
+        }
+
+        function proceedToTriage() {
+            if (document.getElementById('agreeCheckbox').checked) {
+                window.location.href = '/triage';
+            }
+        }
+
+        // Close modal when clicking outside of it
+        document.getElementById('disclaimerModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Prevent modal from closing when clicking inside the modal content
+        document.querySelector('.modal-content').addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+
+        // Feature Modal Functions
+        function openFeatureModal(modalId) {
+            const modal = document.getElementById(modalId + 'Modal');
+            modal.style.display = 'flex';
+            // Trigger animation
+            setTimeout(() => {
+                modal.classList.add('show');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeFeatureModal(modalId) {
+            const modal = document.getElementById(modalId + 'Modal');
+            modal.classList.remove('show');
+            setTimeout(() => {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }, 300);
+        }
+
+        // Close feature modal when clicking outside
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('feature-modal-overlay')) {
+                const modalId = e.target.id.replace('Modal', '');
+                closeFeatureModal(modalId);
+            }
+        });
+
+        // Prevent feature modal from closing when clicking inside
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.feature-modal-content')) {
+                e.stopPropagation();
+            }
+        });
+    </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You - INDEKS.Legal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: #2c3e50;
+            line-height: 1.6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .thank-you-card {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .thank-you-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c59 100%);
+        }
+
+        .logo {
+            height: 80px;
+            width: auto;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #2d5016, #4a7c59);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 2.5em;
+            color: white;
+            animation: successPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes successPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .thank-you-card h1 {
+            font-size: 2.5em;
+            color: #2d5016;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .thank-you-card h2 {
+            font-size: 1.8em;
+            color: #4a7c59;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .message {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%);
+            border: 2px solid #d4af37;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .highlight-box h3 {
+            color: #2d5016;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .highlight-box p {
+            color: #4a7c59;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+
+        .start-again-btn {
+            display: inline-block;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, #2d5016, #4a7c59);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(45, 80, 22, 0.3);
+            margin-top: 30px;
+        }
+
+        .start-again-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(45, 80, 22, 0.4);
+            background: linear-gradient(135deg, #4a7c59, #2d5016);
+        }
+
+        .footer-text {
+            margin-top: 40px;
+            color: #888;
+            font-size: 0.9em;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 10px;
+            }
+
+            .thank-you-card {
+                padding: 40px 20px;
+            }
+
+            .thank-you-card h1 {
+                font-size: 2em;
+            }
+
+            .thank-you-card h2 {
+                font-size: 1.5em;
+            }
+
+            .message {
+                font-size: 1.1em;
+            }
+
+            .highlight-box {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="thank-you-card">
+            <img src="/static/image.png.jpg" alt="INDEKS.Legal Logo" class="logo">
+            
+            <div class="success-icon">✓</div>
+            
+            <h1>Thank You!</h1>
+            <h2>Your Legal Case Assessment is Complete</h2>
+            
+            <p class="message">
+                Your legal case and contact details have been securely saved and we will connect you with a lawyer as soon as possible.
+            </p>
+
+            <div class="highlight-box">
+                <h3>🔍 What Happens Next</h3>
+                <p>Our system is now analyzing your case in detail and matching you with qualified solicitors in your area who specialize in your type of legal matter.</p>
+            </div>
+
+            <div class="highlight-box">
+                <h3>📞 Expected Response Time</h3>
+                <p>We will begin attempting to connect you to a local solicitor immediately and aim to have all clients receiving initial contact within <strong>48 hours</strong>.</p>
+            </div>
+
+            <div class="highlight-box">
+                <h3>🛡️ Your Privacy is Protected</h3>
+                <p>All information provided during this consultation is confidential and secure. We only share your details with qualified legal professionals who can assist with your specific case type.</p>
+            </div>
+
+            <a href="/" class="start-again-btn">Start Again</a>
+
+            <div class="footer-text">
+                <p><strong>Important:</strong> This triage service is provided free of charge. No solicitor-client relationship is established until you formally engage with a legal professional.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add some subtle animations when the page loads
+        window.addEventListener('load', function() {
+            const card = document.querySelector('.thank-you-card');
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            
+            setTimeout(() => {
+                card.style.transition = 'all 0.8s ease-out';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INDEKS.Legal - Legal Triage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c59 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            height: 60px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        .header-text h1 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+
+        .header-text p {
+            color: #d4af37;
+            font-size: 1em;
+        }
+
+        .chat-container {
+            flex: 1;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c59 100%);
+            color: white;
+            padding: 15px 20px;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            max-height: 500px;
+            min-height: 400px;
+        }
+
+        .message {
+            margin-bottom: 20px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .message.user {
+            text-align: right;
+        }
+
+        .message.assistant {
+            text-align: left;
+        }
+
+        .message-content {
+            display: inline-block;
+            max-width: 80%;
+            padding: 15px 20px;
+            border-radius: 20px;
+            line-height: 1.5;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #2d5016, #4a7c59);
+            color: white;
+        }
+
+        .message.assistant .message-content {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            color: #2c3e50;
+        }
+
+        .chat-input-container {
+            padding: 20px;
+            border-top: 1px solid #e9ecef;
+            background: #f8f9fa;
+        }
+
+        .chat-input-row {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            font-size: 1em;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: #2d5016;
+        }
+
+        .send-btn {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #2d5016, #4a7c59);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .send-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(45, 80, 22, 0.3);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .loading-spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid #e5e7eb;
+            border-top: 3px solid #2d5016;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .contact-form {
+            display: none;
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .contact-form.show {
+            display: block;
+        }
+
+        .contact-form h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #856404;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2d5016;
+        }
+
+        .submit-contact-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #2d5016, #4a7c59);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(45, 80, 22, 0.3);
+        }
+
+        .save-end-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #d4af37, #b8941f);
+            color: #2d5016;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .save-end-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+            background: linear-gradient(135deg, #b8941f, #d4af37);
+        }
+
+        .complete-actions {
+            background: linear-gradient(135deg, #f0f8f0 0%, #e8f5e8 100%);
+            border: 2px solid #d4af37;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 10px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .consent-notice {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .notice-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .notice-icon {
+            font-size: 1.5em;
+            color: #856404;
+        }
+
+        .notice-header h4 {
+            color: #856404;
+            font-size: 1.2em;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .consent-notice p {
+            color: #856404;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            font-size: 1em;
+        }
+
+        .consent-highlight {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .consent-highlight strong {
+            color: #155724;
+            font-size: 1.1em;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .disclaimer {
+            background: #2d5016;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 0.9em;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+
+        .disclaimer strong {
+            color: #d4af37;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2d5016;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #4a7c59;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .message-content {
+                max-width: 95%;
+            }
+
+            .chat-input-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .send-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">← Back to Home</a>
+        
+        <div class="header">
+            <div class="header-content">
+                <img src="/static/image.png.jpg" alt="INDEKS.Legal Logo" class="logo">
+                <div class="header-text">
+                    <h1>Legal Triage Assessment</h1>
+                    <p>Free confidential legal case evaluation</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-container">
+            <div class="chat-header">
+                Legal Triage Specialist - Let's assess your situation
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <!-- Messages will be populated here -->
+            </div>
+
+            <div class="loading" id="loadingIndicator">
+                <div class="loading-spinner"></div>
+                <p>Analyzing your case...</p>
+            </div>
+
+            <div class="contact-form" id="contactForm">
+                <h3>Great! It looks like you may have a case. Let's connect you with a solicitor.</h3>
+                <form id="contactDetailsForm">
+                    <div class="form-group">
+                        <label for="contactName">Full Name *</label>
+                        <input type="text" id="contactName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Email Address *</label>
+                        <input type="email" id="contactEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactPhone">Phone Number *</label>
+                        <input type="tel" id="contactPhone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactPostcode">Postcode *</label>
+                        <input type="text" id="contactPostcode" name="postcode" required placeholder="e.g. SW1A 1AA">
+                    </div>
+                    <button type="submit" class="submit-contact-btn">Connect Me with a Solicitor</button>
+                </form>
+            </div>
+
+            <div class="chat-input-container" id="chatInputContainer">
+                <div class="chat-input-row" id="normalInputRow">
+                    <input type="text" id="chatInput" class="chat-input" placeholder="Describe your legal situation..." autocomplete="off">
+                    <button id="sendBtn" class="send-btn">Send</button>
+                </div>
+                
+                <div class="complete-actions" id="completeActions" style="display: none;">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <p style="color: #2d5016; font-weight: 600; font-size: 1.1em;">✓ Assessment Complete</p>
+                        <p style="color: #666; font-size: 0.95em;">Your case details are ready to be processed</p>
+                    </div>
+                    
+                    <div class="consent-notice">
+                        <div class="notice-header">
+                            <span class="notice-icon">⚖️</span>
+                            <h4>Legal Assistance Required</h4>
+                        </div>
+                        <p>Our Legal Assistant has determined that your case would benefit from expert legal help. By proceeding, you consent to being contacted by a qualified solicitor who can provide proper legal advice for your situation.</p>
+                        <div class="consent-highlight">
+                            <strong>✓ You WILL be contacted by a lawyer</strong>
+                        </div>
+                    </div>
+                    
+                    <button id="saveEndBtn" class="save-end-btn">I Consent - Connect Me with a Solicitor</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="disclaimer">
+            <p><strong>Confidential Legal Triage:</strong> This conversation is confidential and for triage purposes only. This does not constitute legal advice and no solicitor-client relationship is created until you engage directly with a qualified solicitor.</p>
+        </div>
+    </div>
+
+    <script>
+        let sessionId = null;
+        let isLoading = false;
+        let conversationStarted = false;
+        let isComplete = false;
+
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        const contactForm = document.getElementById('contactForm');
+        const normalInputRow = document.getElementById('normalInputRow');
+        const completeActions = document.getElementById('completeActions');
+        const saveEndBtn = document.getElementById('saveEndBtn');
+
+        // Auto-start conversation when page loads
+        window.addEventListener('load', function() {
+            if (!conversationStarted) {
+                startConversation();
+            }
+        });
+
+        function addMessage(content, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'assistant'}`;
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            
+            if (isUser) {
+                contentDiv.textContent = content;
+            } else {
+                // Process markdown-like formatting for assistant messages
+                contentDiv.innerHTML = processMarkdown(content);
+            }
+            
+            messageDiv.appendChild(contentDiv);
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function processMarkdown(text) {
+            // Simple markdown processing
+            return text
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/\n/g, '<br>');
+        }
+
+        function setLoading(loading) {
+            isLoading = loading;
+            sendBtn.disabled = loading;
+            
+            if (loading) {
+                loadingIndicator.classList.add('show');
+            } else {
+                loadingIndicator.classList.remove('show');
+            }
+        }
+
+        function checkForComplete(message) {
+            // Check if the assistant has marked the session as complete
+            return message.includes('COMPLETE:');
+        }
+
+        function showCompleteActions() {
+            normalInputRow.style.display = 'none';
+            completeActions.style.display = 'block';
+            isComplete = true;
+        }
+
+        async function startConversation() {
+            if (conversationStarted) return;
+            conversationStarted = true;
+            
+            setLoading(true);
+            
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ message: '' })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    sessionId = data.session_id;
+                    addMessage(data.response, false);
+                } else {
+                    addMessage('Sorry, there was an error starting the conversation. Please refresh and try again.', false);
+                }
+            } catch (error) {
+                addMessage('Connection error. Please check your internet connection and try again.', false);
+            }
+            
+            setLoading(false);
+        }
+
+        async function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message || isLoading || isComplete) return;
+
+            addMessage(message, true);
+            chatInput.value = '';
+            setLoading(true);
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ message: message })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    addMessage(data.response, false);
+                    
+                    // Check if session is complete
+                    if (data.is_complete || checkForComplete(data.response)) {
+                        setTimeout(() => {
+                            showCompleteActions();
+                        }, 1500);
+                    }
+                } else {
+                    addMessage('Sorry, there was an error processing your message. Please try again.', false);
+                }
+            } catch (error) {
+                addMessage('Connection error. Please try again.', false);
+            }
+            
+            setLoading(false);
+        }
+
+        // Event listeners
+        sendBtn.addEventListener('click', sendMessage);
+        
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey && !isComplete) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // Save and End button event listener
+        saveEndBtn.addEventListener('click', async function() {
+            try {
+                // Show loading state
+                saveEndBtn.disabled = true;
+                saveEndBtn.textContent = 'Processing...';
+                
+                // Call the save and end endpoint
+                const response = await fetch('/api/save-and-end', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Redirect to thank you page
+                    window.location.href = '/thankyou';
+                } else {
+                    alert('Error saving session: ' + data.error);
+                    // Reset button state
+                    saveEndBtn.disabled = false;
+                    saveEndBtn.textContent = 'I Consent - Connect Me with a Solicitor';
+                }
+            } catch (error) {
+                alert('Connection error saving session');
+                // Reset button state
+                saveEndBtn.disabled = false;
+                saveEndBtn.textContent = 'I Consent - Connect Me with a Solicitor';
+            }
+        });
+    </script>
+</body>
+</html>
